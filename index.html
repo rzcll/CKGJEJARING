@@ -32,18 +32,117 @@
         /* Tema Gradient Segar: Teal ke Emerald */
         .bg-gradient-fresh { background: linear-gradient(135deg, #0d9488 0%, #10b981 100%); }
         
-        /* Kartu Melayang Lembut (Soft Floating Card) */
+        /* Latar Belakang Mesh Ambient agar Efek Kaca Transparan (Glassmorphism) Terlihat Jelas */
+        .bg-app-surface {
+            background-color: #e9f0f7;
+            background-image: 
+                radial-gradient(at 8% 12%, rgba(20, 184, 166, 0.24) 0px, transparent 48%),
+                radial-gradient(at 92% 10%, rgba(99, 102, 241, 0.22) 0px, transparent 46%),
+                radial-gradient(at 78% 58%, rgba(14, 165, 233, 0.20) 0px, transparent 50%),
+                radial-gradient(at 18% 82%, rgba(249, 115, 22, 0.14) 0px, transparent 48%),
+                radial-gradient(at 52% 96%, rgba(16, 185, 129, 0.18) 0px, transparent 52%);
+            background-attachment: fixed;
+        }
+
+        /* Kartu Melayang dengan Efek Glass Lembut & Shadow Berlapis */
         .floating-card {
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
             border-radius: 1.5rem;
-            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+            box-shadow: 
+                0 16px 36px -10px rgba(15, 23, 42, 0.12),
+                0 6px 16px -4px rgba(15, 23, 42, 0.06),
+                inset 0 1px 1px rgba(255, 255, 255, 0.9);
             transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-            border: 1px solid rgba(226, 232, 240, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.75);
         }
         .floating-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.08);
-            border-color: rgba(16, 185, 129, 0.2);
+            transform: translateY(-7px);
+            background: rgba(255, 255, 255, 0.84);
+            box-shadow: 
+                0 26px 50px -12px rgba(15, 23, 42, 0.16),
+                0 12px 24px -6px rgba(16, 185, 129, 0.14),
+                inset 0 1px 1px rgba(255, 255, 255, 0.95);
+            border-color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Efek Khusus Kartu Menu Grafik: Glassmorphism (Kaca Transparan) + Floating Shadow */
+        .chart-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.46) 100%);
+            backdrop-filter: blur(22px) saturate(170%);
+            -webkit-backdrop-filter: blur(22px) saturate(170%);
+            border-radius: 1.85rem;
+            box-shadow: 
+                0 24px 52px -14px rgba(15, 23, 42, 0.18),
+                0 10px 24px -8px rgba(15, 23, 42, 0.09),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.35);
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            position: relative;
+            overflow: hidden;
+        }
+        /* Kilau Kaca Halus di Bagian Atas Kartu */
+        .chart-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.12) 32%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .chart-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        .chart-card:hover {
+            transform: translateY(-10px) scale(1.004);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
+        }
+        .chart-shadow-teal:hover {
+            box-shadow: 
+                0 32px 64px -14px rgba(13, 148, 136, 0.28),
+                0 14px 28px -8px rgba(15, 23, 42, 0.12),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+            border-color: rgba(20, 184, 166, 0.5);
+        }
+        .chart-shadow-blue:hover {
+            box-shadow: 
+                0 32px 64px -14px rgba(37, 99, 235, 0.28),
+                0 14px 28px -8px rgba(15, 23, 42, 0.12),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+        .chart-shadow-indigo:hover {
+            box-shadow: 
+                0 32px 64px -14px rgba(79, 70, 229, 0.28),
+                0 14px 28px -8px rgba(15, 23, 42, 0.12),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+        .chart-shadow-orange:hover {
+            box-shadow: 
+                0 32px 64px -14px rgba(234, 88, 12, 0.28),
+                0 14px 28px -8px rgba(15, 23, 42, 0.12),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+            border-color: rgba(249, 115, 22, 0.5);
+        }
+        .chart-shadow-cyan:hover {
+            box-shadow: 
+                0 32px 64px -14px rgba(8, 145, 178, 0.28),
+                0 14px 28px -8px rgba(15, 23, 42, 0.12),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+            border-color: rgba(6, 182, 212, 0.5);
+        }
+
+        /* Panel Kaca Bagian Dalam untuk Area Canvas Grafik */
+        .chart-canvas-glass {
+            background: rgba(255, 255, 255, 0.48);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.04);
         }
 
         /* Efek Cekungan Realistis untuk Input */
@@ -72,19 +171,23 @@
     </style>
 </head>
 
-<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
+<body class="bg-app-surface text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
 
-    <nav class="bg-white shadow-sm sticky top-0 z-40 border-b border-slate-100 w-full">
+    <nav class="bg-white/85 backdrop-blur-md shadow-[0_6px_24px_-6px_rgba(15,23,42,0.08)] sticky top-0 z-40 border-b border-slate-200/70 w-full">
         <div class="w-full mx-auto px-4 sm:px-6 lg:px-10">
             <div class="flex items-center justify-between h-20">
                 <div class="flex items-center gap-4">
-                    <div class="bg-gradient-fresh text-white p-3 rounded-2xl shadow-md shadow-teal-500/30">
+                    <div class="bg-gradient-fresh text-white p-3 rounded-2xl shadow-lg shadow-teal-500/35 ring-4 ring-teal-50">
                         <i class="fa-solid fa-leaf text-xl"></i>
                     </div>
                     <div>
                         <h1 class="font-extrabold text-xl md:text-2xl leading-tight tracking-tight text-slate-800">MONITORING CKG JEJARING<span class="text-teal-500">.</span></h1>
                         <p class="text-xs md:text-sm text-slate-500 font-medium tracking-wide">SISTEM REKAPAN PENDATAAN ENTRYAN</p>
                     </div>
+                </div>
+                <div class="hidden sm:flex items-center gap-2 bg-teal-50/80 border border-teal-200/70 text-teal-700 px-4 py-2 rounded-full text-xs font-bold shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Realtime Sync
                 </div>
             </div>
         </div>
@@ -93,200 +196,200 @@
     <main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-8 md:py-10">
         
         <div class="flex justify-center mb-10 md:mb-12 relative z-10 w-full">
-            <div class="flex flex-col sm:flex-row bg-white p-2 rounded-3xl shadow-xl border border-slate-200/80 w-full sm:w-auto gap-3">
-                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="py-4 px-6 md:px-14 rounded-2xl text-base md:text-lg font-extrabold smooth-transition text-slate-500 bg-transparent hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center gap-3 border border-transparent active:scale-[0.97]">
+            <div class="flex flex-col sm:flex-row bg-white/95 backdrop-blur-md p-2.5 rounded-3xl shadow-[0_14px_34px_-8px_rgba(15,23,42,0.14)] border border-slate-200/90 w-full sm:w-auto gap-3">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="py-4 px-6 md:px-14 rounded-2xl text-base md:text-lg font-extrabold smooth-transition text-slate-500 bg-transparent hover:text-slate-800 hover:bg-slate-100/90 flex items-center justify-center gap-3 border border-transparent active:scale-[0.97]">
                     <i class="fa-solid fa-chart-pie text-xl"></i> Dashboard Statistik
                 </button>
-                <button onclick="switchTab('form')" id="tab-form" class="py-4 px-6 md:px-14 rounded-2xl text-base md:text-lg font-extrabold smooth-transition bg-teal-600 text-white shadow-[0_8px_20px_-6px_rgba(13,148,136,0.6)] flex items-center justify-center gap-3 border border-transparent active:scale-[0.97]">
+                <button onclick="switchTab('form')" id="tab-form" class="py-4 px-6 md:px-14 rounded-2xl text-base md:text-lg font-extrabold smooth-transition bg-gradient-fresh text-white shadow-[0_10px_24px_-6px_rgba(13,148,136,0.55)] flex items-center justify-center gap-3 border border-transparent active:scale-[0.97]">
                     <i class="fa-solid fa-pen-nib text-xl"></i> Entry Data Baru
                 </button>
             </div>
         </div>
 
-        <div id="view-dashboard" class="hidden space-y-8 animate-[fadeIn_0.3s_ease-out] w-full">
+        <div id="view-dashboard" class="hidden space-y-9 animate-[fadeIn_0.3s_ease-out] w-full">
             
             <!-- Cards Rekapan Waktu -->
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
                 <!-- Card Hari Ini -->
-                <div class="floating-card p-6 flex flex-col justify-between relative overflow-hidden group">
+                <div class="floating-card p-6 flex flex-col justify-between relative overflow-hidden group border-b-4 border-b-teal-500">
                     <div class="flex items-center gap-4 mb-4 relative z-10">
-                        <div class="bg-teal-50 text-teal-600 w-12 h-12 flex items-center justify-center rounded-2xl group-hover:scale-110 transition-transform">
+                        <div class="bg-gradient-to-br from-teal-500 to-emerald-500 text-white w-12 h-12 flex items-center justify-center rounded-2xl shadow-md shadow-teal-500/30 group-hover:scale-110 transition-transform">
                             <i class="fa-solid fa-calendar-day text-lg"></i>
                         </div>
                         <p class="text-sm text-slate-500 font-bold uppercase tracking-wider">Hari Ini</p>
                     </div>
                     <h3 class="text-4xl font-black text-slate-800 relative z-10" id="stat-hari">0</h3>
-                    <div class="absolute -right-4 -bottom-4 opacity-[0.03] text-teal-900 group-hover:opacity-10 transition-opacity"><i class="fa-solid fa-sun text-9xl"></i></div>
+                    <div class="absolute -right-4 -bottom-4 opacity-[0.04] text-teal-900 group-hover:opacity-10 transition-opacity"><i class="fa-solid fa-sun text-9xl"></i></div>
                 </div>
                 
                 <!-- Card Minggu Ini -->
-                <div class="floating-card p-6 flex flex-col justify-between relative overflow-hidden group">
+                <div class="floating-card p-6 flex flex-col justify-between relative overflow-hidden group border-b-4 border-b-sky-500">
                     <div class="flex items-center gap-4 mb-4 relative z-10">
-                        <div class="bg-sky-50 text-sky-600 w-12 h-12 flex items-center justify-center rounded-2xl group-hover:scale-110 transition-transform">
+                        <div class="bg-gradient-to-br from-sky-500 to-blue-600 text-white w-12 h-12 flex items-center justify-center rounded-2xl shadow-md shadow-sky-500/30 group-hover:scale-110 transition-transform">
                             <i class="fa-solid fa-calendar-week text-lg"></i>
                         </div>
                         <p class="text-sm text-slate-500 font-bold uppercase tracking-wider">Minggu Ini</p>
                     </div>
                     <h3 class="text-4xl font-black text-slate-800 relative z-10" id="stat-minggu">0</h3>
-                    <div class="absolute -right-4 -bottom-4 opacity-[0.03] text-sky-900 group-hover:opacity-10 transition-opacity"><i class="fa-solid fa-calendar-days text-9xl"></i></div>
+                    <div class="absolute -right-4 -bottom-4 opacity-[0.04] text-sky-900 group-hover:opacity-10 transition-opacity"><i class="fa-solid fa-calendar-days text-9xl"></i></div>
                 </div>
 
                 <!-- Card Bulan Ini -->
-                <div class="floating-card p-6 flex flex-col justify-between relative overflow-hidden group">
+                <div class="floating-card p-6 flex flex-col justify-between relative overflow-hidden group border-b-4 border-b-indigo-500">
                     <div class="flex items-center gap-4 mb-4 relative z-10">
-                        <div class="bg-indigo-50 text-indigo-600 w-12 h-12 flex items-center justify-center rounded-2xl group-hover:scale-110 transition-transform">
+                        <div class="bg-gradient-to-br from-indigo-500 to-violet-600 text-white w-12 h-12 flex items-center justify-center rounded-2xl shadow-md shadow-indigo-500/30 group-hover:scale-110 transition-transform">
                             <i class="fa-regular fa-calendar text-lg"></i>
                         </div>
                         <p class="text-sm text-slate-500 font-bold uppercase tracking-wider">Bulan Ini</p>
                     </div>
                     <h3 class="text-4xl font-black text-slate-800 relative z-10" id="stat-bulan">0</h3>
-                    <div class="absolute -right-4 -bottom-4 opacity-[0.03] text-indigo-900 group-hover:opacity-10 transition-opacity"><i class="fa-solid fa-moon text-9xl"></i></div>
+                    <div class="absolute -right-4 -bottom-4 opacity-[0.04] text-indigo-900 group-hover:opacity-10 transition-opacity"><i class="fa-solid fa-moon text-9xl"></i></div>
                 </div>
 
                 <!-- Card Total -->
-                <div class="floating-card p-6 flex flex-col justify-between relative overflow-hidden group">
+                <div class="floating-card p-6 flex flex-col justify-between relative overflow-hidden group border-b-4 border-b-orange-500">
                     <div class="flex items-center gap-4 mb-4 relative z-10">
-                        <div class="bg-orange-50 text-orange-600 w-12 h-12 flex items-center justify-center rounded-2xl group-hover:scale-110 transition-transform">
+                        <div class="bg-gradient-to-br from-orange-500 to-amber-500 text-white w-12 h-12 flex items-center justify-center rounded-2xl shadow-md shadow-orange-500/30 group-hover:scale-110 transition-transform">
                             <i class="fa-solid fa-database text-lg"></i>
                         </div>
                         <p class="text-sm text-slate-500 font-bold uppercase tracking-wider">Total Keseluruhan</p>
                     </div>
                     <h3 class="text-4xl font-black text-slate-800 relative z-10" id="stat-total">0</h3>
-                    <div class="absolute -right-4 -bottom-4 opacity-[0.03] text-orange-900 group-hover:opacity-10 transition-opacity"><i class="fa-solid fa-chart-line text-9xl"></i></div>
+                    <div class="absolute -right-4 -bottom-4 opacity-[0.04] text-orange-900 group-hover:opacity-10 transition-opacity"><i class="fa-solid fa-chart-line text-9xl"></i></div>
                 </div>
             </div>
 
-            <!-- GRAFIK 1: HARIAN Jejaring -->
-            <div class="floating-card p-6 w-full">
-                <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b border-slate-100 pb-4 gap-4">
-                    <h3 class="text-lg font-extrabold text-slate-700 flex items-center gap-3">
-                        <span class="bg-teal-50 text-teal-600 p-2 rounded-xl"><i class="fa-solid fa-calendar-day"></i></span>
-                        Capaian Harian Jejaring
+            <!-- GRAFIK 1: HARIAN JEJARING -->
+            <div class="chart-card chart-shadow-teal p-6 md:p-7 w-full border-t-4 border-t-teal-500">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b border-white/70 pb-5 gap-4">
+                    <h3 class="text-lg md:text-xl font-extrabold text-slate-800 flex items-center gap-3.5">
+                        <span class="bg-gradient-to-br from-teal-500 to-emerald-500 text-white w-11 h-11 flex items-center justify-center rounded-2xl shadow-lg shadow-teal-500/35"><i class="fa-solid fa-calendar-day"></i></span>
+                        Capaian Harian per Jejaring
                     </h3>
                     
                     <div class="flex items-center gap-3">
                         <!-- Tombol Download Grafik Harian -->
-                        <button onclick="downloadChartImage('harianChart', 'Grafik_Harian_Jejaring')" class="p-2 px-4 text-sm font-bold text-teal-600 bg-teal-50 hover:bg-teal-100 hover:text-teal-700 rounded-xl transition-all flex items-center gap-2 border border-teal-100 shadow-sm" title="Download Grafik Gambar">
+                        <button onclick="downloadChartImage('harianChart', 'Grafik_Harian_Jejaring')" class="p-2.5 px-4 text-sm font-bold text-teal-700 bg-white/70 hover:bg-white hover:text-teal-800 backdrop-blur-md rounded-xl transition-all flex items-center gap-2 border border-white/80 shadow-sm hover:shadow-md" title="Download Grafik Gambar">
                             <i class="fa-solid fa-download"></i> <span class="hidden sm:inline">PNG</span>
                         </button>
 
                         <!-- Navigasi Tanggal Harian -->
-                        <div class="flex items-center bg-slate-100 p-1.5 rounded-xl shadow-inner">
-                            <button onclick="changeDay(-1)" class="p-2 px-3 text-slate-500 hover:text-teal-600 hover:bg-white rounded-lg transition-all"><i class="fa-solid fa-chevron-left"></i></button>
+                        <div class="flex items-center bg-white/55 backdrop-blur-md p-1.5 rounded-xl shadow-inner border border-white/80">
+                            <button onclick="changeDay(-1)" class="p-2 px-3 text-slate-600 hover:text-teal-600 hover:bg-white hover:shadow-sm rounded-lg transition-all"><i class="fa-solid fa-chevron-left"></i></button>
                             <div class="px-4 font-bold text-slate-700 text-sm min-w-[140px] text-center" id="display-date-harian">Memuat...</div>
-                            <button onclick="changeDay(1)" class="p-2 px-3 text-slate-500 hover:text-teal-600 hover:bg-white rounded-lg transition-all"><i class="fa-solid fa-chevron-right"></i></button>
+                            <button onclick="changeDay(1)" class="p-2 px-3 text-slate-600 hover:text-teal-600 hover:bg-white hover:shadow-sm rounded-lg transition-all"><i class="fa-solid fa-chevron-right"></i></button>
                         </div>
                     </div>
                 </div>
-                <div class="w-full h-80 relative bg-white">
+                <div class="w-full h-80 relative chart-canvas-glass rounded-2xl p-2 sm:p-3">
                     <!-- Total Entry Badge -->
-                    <div class="absolute top-0 right-2 bg-slate-50 text-slate-600 text-xs sm:text-sm font-extrabold px-3 py-1.5 rounded-lg border border-slate-200 z-10 flex items-center gap-2 shadow-sm">
+                    <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-md text-slate-600 text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-xl border border-white z-10 flex items-center gap-2 shadow-md shadow-slate-300/40">
                         Total Entry: <span id="total-val-harian" class="text-teal-600 text-base">0</span>
                     </div>
-                    <!-- Canvas Chart - Diberi background putih untuk export PNG yang jelas -->
+                    <!-- Canvas Chart - Diberi background putih saat export PNG -->
                     <canvas id="harianChart"></canvas>
                 </div>
             </div>
 
-            <!-- GRAFIK 1.5: MINGGUAN Jejaring (BARU) -->
-            <div class="floating-card p-6 w-full">
-                <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b border-slate-100 pb-4 gap-4">
-                    <h3 class="text-lg font-extrabold text-slate-700 flex items-center gap-3">
-                        <span class="bg-blue-50 text-blue-600 p-2 rounded-xl"><i class="fa-solid fa-calendar-week"></i></span>
-                        Capaian Mingguan Jejaring
+            <!-- GRAFIK 1.5: MINGGUAN JEJARING (BARU) -->
+            <div class="chart-card chart-shadow-blue p-6 md:p-7 w-full border-t-4 border-t-blue-500">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b border-white/70 pb-5 gap-4">
+                    <h3 class="text-lg md:text-xl font-extrabold text-slate-800 flex items-center gap-3.5">
+                        <span class="bg-gradient-to-br from-blue-500 to-sky-500 text-white w-11 h-11 flex items-center justify-center rounded-2xl shadow-lg shadow-blue-500/35"><i class="fa-solid fa-calendar-week"></i></span>
+                        Capaian Mingguan per Jejaring
                     </h3>
                     
                     <div class="flex items-center gap-3">
                         <!-- Tombol Download Grafik Mingguan -->
-                        <button onclick="downloadChartImage('mingguanChart', 'Grafik_Mingguan_Jejaring')" class="p-2 px-4 text-sm font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 hover:text-blue-700 rounded-xl transition-all flex items-center gap-2 border border-blue-100 shadow-sm" title="Download Grafik Gambar">
+                        <button onclick="downloadChartImage('mingguanChart', 'Grafik_Mingguan_Jejaring')" class="p-2.5 px-4 text-sm font-bold text-blue-700 bg-white/70 hover:bg-white hover:text-blue-800 backdrop-blur-md rounded-xl transition-all flex items-center gap-2 border border-white/80 shadow-sm hover:shadow-md" title="Download Grafik Gambar">
                             <i class="fa-solid fa-download"></i> <span class="hidden sm:inline">PNG</span>
                         </button>
 
                         <!-- Navigasi Minggu -->
-                        <div class="flex items-center bg-slate-100 p-1.5 rounded-xl shadow-inner">
-                            <button onclick="changeWeek(-1)" class="p-2 px-3 text-slate-500 hover:text-blue-600 hover:bg-white rounded-lg transition-all"><i class="fa-solid fa-chevron-left"></i></button>
+                        <div class="flex items-center bg-white/55 backdrop-blur-md p-1.5 rounded-xl shadow-inner border border-white/80">
+                            <button onclick="changeWeek(-1)" class="p-2 px-3 text-slate-600 hover:text-blue-600 hover:bg-white hover:shadow-sm rounded-lg transition-all"><i class="fa-solid fa-chevron-left"></i></button>
                             <div class="px-4 font-bold text-slate-700 text-sm min-w-[210px] text-center" id="display-date-mingguan">Memuat...</div>
-                            <button onclick="changeWeek(1)" class="p-2 px-3 text-slate-500 hover:text-blue-600 hover:bg-white rounded-lg transition-all"><i class="fa-solid fa-chevron-right"></i></button>
+                            <button onclick="changeWeek(1)" class="p-2 px-3 text-slate-600 hover:text-blue-600 hover:bg-white hover:shadow-sm rounded-lg transition-all"><i class="fa-solid fa-chevron-right"></i></button>
                         </div>
                     </div>
                 </div>
-                <div class="w-full h-80 relative bg-white">
+                <div class="w-full h-80 relative chart-canvas-glass rounded-2xl p-2 sm:p-3">
                     <!-- Total Entry Badge -->
-                    <div class="absolute top-0 right-2 bg-slate-50 text-slate-600 text-xs sm:text-sm font-extrabold px-3 py-1.5 rounded-lg border border-slate-200 z-10 flex items-center gap-2 shadow-sm">
+                    <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-md text-slate-600 text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-xl border border-white z-10 flex items-center gap-2 shadow-md shadow-slate-300/40">
                         Total Entry: <span id="total-val-mingguan" class="text-blue-600 text-base">0</span>
                     </div>
                     <canvas id="mingguanChart"></canvas>
                 </div>
             </div>
 
-            <!-- GRAFIK 2: BULANAN Jejaring -->
-            <div class="floating-card p-6 w-full">
-                <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b border-slate-100 pb-4 gap-4">
-                    <h3 class="text-lg font-extrabold text-slate-700 flex items-center gap-3">
-                        <span class="bg-indigo-50 text-indigo-600 p-2 rounded-xl"><i class="fa-solid fa-calendar-days"></i></span>
-                        Capaian Bulanan Jejaring
+            <!-- GRAFIK 2: BULANAN JEJARING -->
+            <div class="chart-card chart-shadow-indigo p-6 md:p-7 w-full border-t-4 border-t-indigo-500">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b border-white/70 pb-5 gap-4">
+                    <h3 class="text-lg md:text-xl font-extrabold text-slate-800 flex items-center gap-3.5">
+                        <span class="bg-gradient-to-br from-indigo-500 to-violet-600 text-white w-11 h-11 flex items-center justify-center rounded-2xl shadow-lg shadow-indigo-500/35"><i class="fa-solid fa-calendar-days"></i></span>
+                        Capaian Bulanan per Jejaring
                     </h3>
                     
                     <!-- Navigasi Bulan -->
-                    <div class="flex items-center bg-slate-100 p-1.5 rounded-xl shadow-inner">
-                        <button onclick="changeMonth(-1)" class="p-2 px-3 text-slate-500 hover:text-indigo-600 hover:bg-white rounded-lg transition-all"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="flex items-center bg-white/55 backdrop-blur-md p-1.5 rounded-xl shadow-inner border border-white/80">
+                        <button onclick="changeMonth(-1)" class="p-2 px-3 text-slate-600 hover:text-indigo-600 hover:bg-white hover:shadow-sm rounded-lg transition-all"><i class="fa-solid fa-chevron-left"></i></button>
                         <div class="px-4 font-bold text-slate-700 text-sm min-w-[140px] text-center" id="display-date-bulanan">Memuat...</div>
-                        <button onclick="changeMonth(1)" class="p-2 px-3 text-slate-500 hover:text-indigo-600 hover:bg-white rounded-lg transition-all"><i class="fa-solid fa-chevron-right"></i></button>
+                        <button onclick="changeMonth(1)" class="p-2 px-3 text-slate-600 hover:text-indigo-600 hover:bg-white hover:shadow-sm rounded-lg transition-all"><i class="fa-solid fa-chevron-right"></i></button>
                     </div>
                 </div>
-                <div class="w-full h-80 relative bg-white">
+                <div class="w-full h-80 relative chart-canvas-glass rounded-2xl p-2 sm:p-3">
                     <!-- Total Entry Badge -->
-                    <div class="absolute top-0 right-2 bg-slate-50 text-slate-600 text-xs sm:text-sm font-extrabold px-3 py-1.5 rounded-lg border border-slate-200 z-10 flex items-center gap-2 shadow-sm">
+                    <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-md text-slate-600 text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-xl border border-white z-10 flex items-center gap-2 shadow-md shadow-slate-300/40">
                         Total Entry: <span id="total-val-bulanan" class="text-indigo-600 text-base">0</span>
                     </div>
                     <canvas id="bulananChart"></canvas>
                 </div>
             </div>
 
-            <!-- GRAFIK 3: TOTAL Jejaring -->
-            <div class="floating-card p-6 w-full">
-                <div class="flex justify-between items-center mb-6 border-b border-slate-100 pb-4">
-                    <h3 class="text-lg font-extrabold text-slate-700 flex items-center gap-3">
-                        <span class="bg-orange-50 text-orange-600 p-2 rounded-xl"><i class="fa-solid fa-user-shield"></i></span>
-                        Capaian Total Jejaring
+            <!-- GRAFIK 3: TOTAL PETUGAS -->
+            <div class="chart-card chart-shadow-orange p-6 md:p-7 w-full border-t-4 border-t-orange-500">
+                <div class="flex justify-between items-center mb-6 border-b border-white/70 pb-5">
+                    <h3 class="text-lg md:text-xl font-extrabold text-slate-800 flex items-center gap-3.5">
+                        <span class="bg-gradient-to-br from-orange-500 to-amber-500 text-white w-11 h-11 flex items-center justify-center rounded-2xl shadow-lg shadow-orange-500/35"><i class="fa-solid fa-user-shield"></i></span>
+                        Capaian Total per Petugas
                     </h3>
                 </div>
-                <div class="w-full h-80 relative bg-white">
+                <div class="w-full h-80 relative chart-canvas-glass rounded-2xl p-2 sm:p-3">
                     <!-- Total Entry Badge -->
-                    <div class="absolute top-0 right-2 bg-slate-50 text-slate-600 text-xs sm:text-sm font-extrabold px-3 py-1.5 rounded-lg border border-slate-200 z-10 flex items-center gap-2 shadow-sm">
-                        Total Entry: <span id="total-val-Jejaring" class="text-orange-600 text-base">0</span>
+                    <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-md text-slate-600 text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-xl border border-white z-10 flex items-center gap-2 shadow-md shadow-slate-300/40">
+                        Total Entry: <span id="total-val-petugas" class="text-orange-600 text-base">0</span>
                     </div>
-                    <canvas id="JejaringChart"></canvas>
+                    <canvas id="petugasChart"></canvas>
                 </div>
             </div>
             
-            <!-- GRAFIK 4: HARIAN Jejaring -->
-            <div class="floating-card p-6 w-full">
-                <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b border-slate-100 pb-4 gap-4">
-                    <h3 class="text-lg font-extrabold text-slate-700 flex items-center gap-3">
-                        <span class="bg-cyan-50 text-cyan-600 p-2 rounded-xl"><i class="fa-solid fa-user-clock"></i></span>
-                        Capaian Harian Jejaring
+            <!-- GRAFIK 4: HARIAN PETUGAS -->
+            <div class="chart-card chart-shadow-cyan p-6 md:p-7 w-full border-t-4 border-t-cyan-500">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b border-white/70 pb-5 gap-4">
+                    <h3 class="text-lg md:text-xl font-extrabold text-slate-800 flex items-center gap-3.5">
+                        <span class="bg-gradient-to-br from-cyan-500 to-teal-500 text-white w-11 h-11 flex items-center justify-center rounded-2xl shadow-lg shadow-cyan-500/35"><i class="fa-solid fa-user-clock"></i></span>
+                        Capaian Harian per Petugas
                     </h3>
                     
-                    <!-- Navigasi Tanggal Harian Jejaring -->
-                    <div class="flex items-center bg-slate-100 p-1.5 rounded-xl shadow-inner">
-                        <button onclick="changeDayJejaring(-1)" class="p-2 px-3 text-slate-500 hover:text-cyan-600 hover:bg-white rounded-lg transition-all"><i class="fa-solid fa-chevron-left"></i></button>
-                        <div class="px-4 font-bold text-slate-700 text-sm min-w-[140px] text-center" id="display-date-harian-Jejaring">Memuat...</div>
-                        <button onclick="changeDayJejaring(1)" class="p-2 px-3 text-slate-500 hover:text-cyan-600 hover:bg-white rounded-lg transition-all"><i class="fa-solid fa-chevron-right"></i></button>
+                    <!-- Navigasi Tanggal Harian Petugas -->
+                    <div class="flex items-center bg-white/55 backdrop-blur-md p-1.5 rounded-xl shadow-inner border border-white/80">
+                        <button onclick="changeDayPetugas(-1)" class="p-2 px-3 text-slate-600 hover:text-cyan-600 hover:bg-white hover:shadow-sm rounded-lg transition-all"><i class="fa-solid fa-chevron-left"></i></button>
+                        <div class="px-4 font-bold text-slate-700 text-sm min-w-[140px] text-center" id="display-date-harian-petugas">Memuat...</div>
+                        <button onclick="changeDayPetugas(1)" class="p-2 px-3 text-slate-600 hover:text-cyan-600 hover:bg-white hover:shadow-sm rounded-lg transition-all"><i class="fa-solid fa-chevron-right"></i></button>
                     </div>
                 </div>
-                <div class="w-full h-80 relative bg-white">
+                <div class="w-full h-80 relative chart-canvas-glass rounded-2xl p-2 sm:p-3">
                     <!-- Total Entry Badge -->
-                    <div class="absolute top-0 right-2 bg-slate-50 text-slate-600 text-xs sm:text-sm font-extrabold px-3 py-1.5 rounded-lg border border-slate-200 z-10 flex items-center gap-2 shadow-sm">
-                        Total Entry: <span id="total-val-harian-Jejaring" class="text-cyan-600 text-base">0</span>
+                    <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-md text-slate-600 text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-xl border border-white z-10 flex items-center gap-2 shadow-md shadow-slate-300/40">
+                        Total Entry: <span id="total-val-harian-petugas" class="text-cyan-600 text-base">0</span>
                     </div>
-                    <canvas id="harianJejaringChart"></canvas>
+                    <canvas id="harianPetugasChart"></canvas>
                 </div>
             </div>
 
             <!-- Tabel Live Data -->
-            <div class="floating-card overflow-hidden w-full">
-                <div class="px-6 py-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white">
+            <div class="chart-card overflow-hidden w-full border-t-4 border-t-slate-800">
+                <div class="px-6 py-6 border-b border-white/70 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white/40 backdrop-blur-md">
                     <div>
                         <h3 class="text-xl font-extrabold text-slate-800 flex items-center gap-2">
                             Rekapitulasi Data Live <span class="text-xs bg-slate-100 text-slate-500 border border-slate-200 px-2 py-1 rounded-md ml-2 shadow-inner">150 Terakhir</span>
@@ -310,7 +413,7 @@
                             <tr class="text-slate-500 text-xs uppercase tracking-wider font-extrabold border-b border-slate-100 bg-slate-50/50">
                                 <th class="px-6 py-4">Waktu</th>
                                 <th class="px-6 py-4">Jejaring</th>
-                                <th class="px-6 py-4">Jejaring</th>
+                                <th class="px-6 py-4">Petugas</th>
                                 <th class="px-6 py-4">Data Etiket</th>
                             </tr>
                         </thead>
@@ -344,41 +447,41 @@
                 
                 <form id="dataForm" onsubmit="submitForm(event)" class="px-6 md:px-8 py-10 space-y-8 bg-white">
                     
-                    <!-- Input Dropdown Jejaring -->
+                    <!-- Input Dropdown Nama Jejaring -->
                     <div class="group relative z-50">
-                        <label for="Jejaring" class="block text-sm font-bold text-slate-700 mb-2">Nama Jejaring <span class="text-red-500">*</span></label>
-                        <div class="relative" id="dropdown-Jejaring-container">
+                        <label for="desa" class="block text-sm font-bold text-slate-700 mb-2">Nama Jejaring <span class="text-red-500">*</span></label>
+                        <div class="relative" id="dropdown-desa-container">
                             <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-teal-500 smooth-transition z-10">
                                 <i class="fa-solid fa-map-location-dot"></i>
                             </div>
-                            <input type="text" id="Jejaring" required autocomplete="off" placeholder="Ketik nama Jejaring..." 
+                            <input type="text" id="desa" required autocomplete="off" placeholder="Ketik nama jejaring..." 
                                 class="w-full pl-12 pr-10 py-4 rounded-2xl placeholder:text-slate-400 text-slate-700 font-bold text-base input-cekungan relative z-0 uppercase"
-                                onfocus="showDropdownJejaring()" oninput="filterDropdownJejaring()" onblur="hideDropdownJejaringDelayed()">
-                            <div class="absolute inset-y-0 right-0 pr-5 flex items-center cursor-pointer text-slate-400 hover:text-teal-600 smooth-transition z-10" onclick="toggleDropdownJejaring()">
+                                onfocus="showDropdownDesa()" oninput="filterDropdownDesa()" onblur="hideDropdownDesaDelayed()">
+                            <div class="absolute inset-y-0 right-0 pr-5 flex items-center cursor-pointer text-slate-400 hover:text-teal-600 smooth-transition z-10" onclick="toggleDropdownDesa()">
                                 <i class="fa-solid fa-caret-down"></i>
                             </div>
                             
-                            <ul id="Jejaring-list" class="absolute z-50 w-full mt-2 bg-white border border-slate-100 rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] max-h-60 overflow-y-auto custom-scrollbar hidden py-2">
+                            <ul id="desa-list" class="absolute z-50 w-full mt-2 bg-white border border-slate-100 rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] max-h-60 overflow-y-auto custom-scrollbar hidden py-2">
                                 <li class="px-5 py-3 text-sm text-slate-400 italic text-center">Memuat riwayat...</li>
                             </ul>
                         </div>
                     </div>
 
-                    <!-- Input Dropdown Nama Jejaring -->
+                    <!-- Input Dropdown Nama Petugas -->
                     <div class="group relative z-40">
-                        <label for="Jejaring" class="block text-sm font-bold text-slate-700 mb-2">Nama Jejaring <span class="text-red-500">*</span></label>
-                        <div class="relative" id="dropdown-Jejaring-container">
+                        <label for="petugas" class="block text-sm font-bold text-slate-700 mb-2">Nama Petugas <span class="text-red-500">*</span></label>
+                        <div class="relative" id="dropdown-petugas-container">
                             <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-teal-500 smooth-transition z-10">
                                 <i class="fa-solid fa-user-tie"></i>
                             </div>
-                            <input type="text" id="Jejaring" required autocomplete="off" placeholder="Ketik nama Jejaring..." 
+                            <input type="text" id="petugas" required autocomplete="off" placeholder="Ketik nama petugas..." 
                                 class="w-full pl-12 pr-10 py-4 rounded-2xl placeholder:text-slate-400 text-slate-700 font-bold text-base input-cekungan relative z-0 uppercase"
-                                onfocus="showDropdownJejaring()" oninput="filterDropdownJejaring()" onblur="hideDropdownJejaringDelayed()">
-                            <div class="absolute inset-y-0 right-0 pr-5 flex items-center cursor-pointer text-slate-400 hover:text-teal-600 smooth-transition z-10" onclick="toggleDropdownJejaring()">
+                                onfocus="showDropdownPetugas()" oninput="filterDropdownPetugas()" onblur="hideDropdownPetugasDelayed()">
+                            <div class="absolute inset-y-0 right-0 pr-5 flex items-center cursor-pointer text-slate-400 hover:text-teal-600 smooth-transition z-10" onclick="toggleDropdownPetugas()">
                                 <i class="fa-solid fa-caret-down"></i>
                             </div>
                             
-                            <ul id="Jejaring-list" class="absolute z-50 w-full mt-2 bg-white border border-slate-100 rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] max-h-60 overflow-y-auto custom-scrollbar hidden py-2">
+                            <ul id="petugas-list" class="absolute z-50 w-full mt-2 bg-white border border-slate-100 rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] max-h-60 overflow-y-auto custom-scrollbar hidden py-2">
                                 <li class="px-5 py-3 text-sm text-slate-400 italic text-center">Memuat riwayat...</li>
                             </ul>
                         </div>
@@ -397,7 +500,7 @@
                     </div>
 
                     <div class="pt-4 relative z-0">
-                        <button type="submit" id="btn-submit" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-extrabold py-5 px-4 rounded-2xl shadow-[0_8px_20px_-6px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_30px_-8px_rgba(0,0,0,0.5)] hover:-translate-y-1.5 active:scale-[0.98] smooth-transition flex justify-center items-center gap-3 text-lg">
+                        <button type="submit" id="btn-submit" class="w-full bg-gradient-to-r from-slate-800 via-slate-900 to-teal-950 hover:from-slate-900 hover:to-teal-900 text-white font-extrabold py-5 px-4 rounded-2xl shadow-[0_12px_26px_-6px_rgba(15,23,42,0.45)] hover:shadow-[0_18px_36px_-8px_rgba(13,148,136,0.45)] hover:-translate-y-1.5 active:scale-[0.98] smooth-transition flex justify-center items-center gap-3 text-lg">
                             <i class="fa-solid fa-paper-plane"></i> Kirim ke Database Server
                         </button>
                     </div>
@@ -452,25 +555,25 @@
     <script>
         // =====================================================================
         // PENTING: GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE SCRIPT ANDA
-        const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwKTTG-K0FQ8a2RgRSvvP0_4F2JLfOz8s24-2dBePEbJYUYAL7DKd-W73UgYnX6kUE3/exec'; 
+        const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyhmma08EhvC1nO5xcaOjp1N8QmVUZxPpoqCI9sTuKn__-6QbmvS1U5E7B9rLz_z_-l/exec'; 
         // =====================================================================
         
         let globalData = JSON.parse(localStorage.getItem('ckg_cache_data')) || [];
-        let uniqueJejaringList = [];
-        let uniqueJejaringList = []; 
+        let uniqueDesaList = [];
+        let uniquePetugasList = []; 
         
         // Instances Chart
         let harianChartInstance = null;
         let mingguanChartInstance = null; // Instance Chart Mingguan Jejaring
         let bulananChartInstance = null;
-        let JejaringChartInstance = null;
-        let harianJejaringChartInstance = null; 
+        let petugasChartInstance = null;
+        let harianPetugasChartInstance = null; 
 
         // State Tanggal
         let currentHarianDate = new Date();
         let currentMingguanDate = new Date(); // State Khusus Grafik Mingguan Jejaring
         let currentBulananDate = new Date();
-        let currentHarianJejaringDate = new Date(); 
+        let currentHarianPetugasDate = new Date(); 
 
         const chartColors = [
             'rgba(16, 185, 129, 0.85)', 'rgba(14, 165, 233, 0.85)', 'rgba(245, 158, 11, 0.85)', 
@@ -503,8 +606,8 @@
             const viewDashboard = document.getElementById('view-dashboard');
             const viewForm = document.getElementById('view-form');
             
-            const activeClass = ['bg-teal-600', 'text-white', 'shadow-[0_8px_20px_-6px_rgba(13,148,136,0.6)]'];
-            const inactiveClass = ['text-slate-500', 'bg-transparent', 'hover:text-slate-800', 'hover:bg-slate-100'];
+            const activeClass = ['bg-gradient-fresh', 'text-white', 'shadow-[0_10px_24px_-6px_rgba(13,148,136,0.55)]'];
+            const inactiveClass = ['text-slate-500', 'bg-transparent', 'hover:text-slate-800', 'hover:bg-slate-100/90'];
 
             if (tabId === 'dashboard') {
                 viewDashboard.classList.remove('hidden'); viewForm.classList.add('hidden');
@@ -534,56 +637,56 @@
             }, 3500);
         }
 
-        // ================= DROPDOWN Jejaring =================
-        function renderDropdownJejaring(list) {
-            const ul = document.getElementById('Jejaring-list');
+        // ================= DROPDOWN JEJARING =================
+        function renderDropdownDesa(list) {
+            const ul = document.getElementById('desa-list');
             ul.innerHTML = '';
-            if(list.length === 0) { ul.innerHTML = '<li class="px-5 py-3 text-sm text-slate-400 italic text-center">Belum ada riwayat Jejaring</li>'; return; }
+            if(list.length === 0) { ul.innerHTML = '<li class="px-5 py-3 text-sm text-slate-400 italic text-center">Belum ada riwayat jejaring</li>'; return; }
             list.forEach(item => {
                 const li = document.createElement('li');
                 li.className = 'px-5 py-3 text-base text-slate-700 hover:bg-teal-50 hover:text-teal-700 cursor-pointer transition-colors flex items-center gap-3 font-bold mx-2 rounded-xl uppercase';
                 li.innerHTML = `<i class="fa-solid fa-map-location-dot text-slate-300"></i> <span>${item}</span>`;
-                li.onmousedown = (e) => { e.preventDefault(); document.getElementById('Jejaring').value = item; hideDropdownJejaring(); };
+                li.onmousedown = (e) => { e.preventDefault(); document.getElementById('desa').value = item; hideDropdownDesa(); };
                 ul.appendChild(li);
             });
         }
-        function filterDropdownJejaring() {
-            const val = document.getElementById('Jejaring').value.toLowerCase();
-            const filtered = uniqueJejaringList.filter(p => p.toLowerCase().includes(val));
-            renderDropdownJejaring(filtered); showDropdownJejaring();
+        function filterDropdownDesa() {
+            const val = document.getElementById('desa').value.toLowerCase();
+            const filtered = uniqueDesaList.filter(p => p.toLowerCase().includes(val));
+            renderDropdownDesa(filtered); showDropdownDesa();
         }
-        function showDropdownJejaring() { document.getElementById('Jejaring-list').classList.remove('hidden'); }
-        function hideDropdownJejaring() { document.getElementById('Jejaring-list').classList.add('hidden'); }
-        function hideDropdownJejaringDelayed() { setTimeout(hideDropdownJejaring, 200); }
-        function toggleDropdownJejaring() {
-            const list = document.getElementById('Jejaring-list');
-            if(list.classList.contains('hidden')) { filterDropdownJejaring(); showDropdownJejaring(); document.getElementById('Jejaring').focus(); } else { hideDropdownJejaring(); }
+        function showDropdownDesa() { document.getElementById('desa-list').classList.remove('hidden'); }
+        function hideDropdownDesa() { document.getElementById('desa-list').classList.add('hidden'); }
+        function hideDropdownDesaDelayed() { setTimeout(hideDropdownDesa, 200); }
+        function toggleDropdownDesa() {
+            const list = document.getElementById('desa-list');
+            if(list.classList.contains('hidden')) { filterDropdownDesa(); showDropdownDesa(); document.getElementById('desa').focus(); } else { hideDropdownDesa(); }
         }
 
-        // ================= DROPDOWN Jejaring =================
-        function renderDropdownJejaring(list) {
-            const ul = document.getElementById('Jejaring-list');
+        // ================= DROPDOWN PETUGAS =================
+        function renderDropdownPetugas(list) {
+            const ul = document.getElementById('petugas-list');
             ul.innerHTML = '';
-            if(list.length === 0) { ul.innerHTML = '<li class="px-5 py-3 text-sm text-slate-400 italic text-center">Belum ada riwayat Jejaring</li>'; return; }
+            if(list.length === 0) { ul.innerHTML = '<li class="px-5 py-3 text-sm text-slate-400 italic text-center">Belum ada riwayat petugas</li>'; return; }
             list.forEach(item => {
                 const li = document.createElement('li');
                 li.className = 'px-5 py-3 text-base text-slate-700 hover:bg-teal-50 hover:text-teal-700 cursor-pointer transition-colors flex items-center gap-3 font-bold mx-2 rounded-xl uppercase';
                 li.innerHTML = `<i class="fa-solid fa-user-tie text-slate-300"></i> <span>${item}</span>`;
-                li.onmousedown = (e) => { e.preventDefault(); document.getElementById('Jejaring').value = item; hideDropdownJejaring(); };
+                li.onmousedown = (e) => { e.preventDefault(); document.getElementById('petugas').value = item; hideDropdownPetugas(); };
                 ul.appendChild(li);
             });
         }
-        function filterDropdownJejaring() {
-            const val = document.getElementById('Jejaring').value.toLowerCase();
-            const filtered = uniqueJejaringList.filter(p => p.toLowerCase().includes(val));
-            renderDropdownJejaring(filtered); showDropdownJejaring();
+        function filterDropdownPetugas() {
+            const val = document.getElementById('petugas').value.toLowerCase();
+            const filtered = uniquePetugasList.filter(p => p.toLowerCase().includes(val));
+            renderDropdownPetugas(filtered); showDropdownPetugas();
         }
-        function showDropdownJejaring() { document.getElementById('Jejaring-list').classList.remove('hidden'); }
-        function hideDropdownJejaring() { document.getElementById('Jejaring-list').classList.add('hidden'); }
-        function hideDropdownJejaringDelayed() { setTimeout(hideDropdownJejaring, 200); }
-        function toggleDropdownJejaring() {
-            const list = document.getElementById('Jejaring-list');
-            if(list.classList.contains('hidden')) { filterDropdownJejaring(); showDropdownJejaring(); document.getElementById('Jejaring').focus(); } else { hideDropdownJejaring(); }
+        function showDropdownPetugas() { document.getElementById('petugas-list').classList.remove('hidden'); }
+        function hideDropdownPetugas() { document.getElementById('petugas-list').classList.add('hidden'); }
+        function hideDropdownPetugasDelayed() { setTimeout(hideDropdownPetugas, 200); }
+        function toggleDropdownPetugas() {
+            const list = document.getElementById('petugas-list');
+            if(list.classList.contains('hidden')) { filterDropdownPetugas(); showDropdownPetugas(); document.getElementById('petugas').focus(); } else { hideDropdownPetugas(); }
         }
 
         // Parse format Tanggal
@@ -634,8 +737,8 @@
             const tbody = document.getElementById('table-body');
             
             let countHari = 0, countMinggu = 0, countBulan = 0, countTotal = dataArray.length;
-            const setJejaring = new Set();
-            const setJejaring = new Set();
+            const setDesa = new Set();
+            const setPetugas = new Set();
             
             const now = new Date();
             const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -643,8 +746,8 @@
             const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
 
             dataArray.forEach(item => {
-                if(item.Jejaring) setJejaring.add(item.Jejaring.toUpperCase());
-                if(item.Jejaring) setJejaring.add(item.Jejaring.toUpperCase());
+                if(item.desa) setDesa.add(item.desa.toUpperCase());
+                if(item.petugas) setPetugas.add(item.petugas.toUpperCase());
 
                 let d = parseCustomDate(item.waktu);
                 if (!isNaN(d.getTime())) {
@@ -659,11 +762,11 @@
             document.getElementById('stat-bulan').innerText = countBulan;
             document.getElementById('stat-total').innerText = countTotal;
 
-            uniqueJejaringList = Array.from(setJejaring).sort();
-            uniqueJejaringList = Array.from(setJejaring).sort();
+            uniqueDesaList = Array.from(setDesa).sort();
+            uniquePetugasList = Array.from(setPetugas).sort();
             
-            renderDropdownJejaring(uniqueJejaringList);
-            renderDropdownJejaring(uniqueJejaringList);
+            renderDropdownDesa(uniqueDesaList);
+            renderDropdownPetugas(uniquePetugasList);
 
             if (!dataArray || dataArray.length === 0) { renderEmptyTable(); return; }
 
@@ -690,8 +793,8 @@
 
                 tr.innerHTML = `
                     <td class="px-6 py-4 text-slate-500 text-sm whitespace-nowrap"><i class="fa-regular fa-clock opacity-50 mr-1"></i>${displayWaktu}</td>
-                    <td class="px-6 py-4 font-extrabold text-teal-700">${row.Jejaring || 'TANPA Jejaring'}</td>
-                    <td class="px-6 py-4 font-extrabold text-slate-700">${row.Jejaring || 'TANPA NAMA'}</td>
+                    <td class="px-6 py-4 font-extrabold text-teal-700">${row.desa || 'TANPA JEJARING'}</td>
+                    <td class="px-6 py-4 font-extrabold text-slate-700">${row.petugas || 'TANPA NAMA'}</td>
                     <td class="px-6 py-4"><span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">${row.etiket || '-'}</span></td>
                 `;
                 tbody.appendChild(tr);
@@ -714,7 +817,7 @@
                 const canvasId = chart.canvas.id;
 
                 let top3Threshold = -1;
-                if ((canvasId === 'JejaringChart' || canvasId === 'harianJejaringChart') && data.length > 0) {
+                if ((canvasId === 'petugasChart' || canvasId === 'harianPetugasChart') && data.length > 0) {
                     const sortedData = [...data].sort((a, b) => b - a);
                     top3Threshold = sortedData[Math.min(2, sortedData.length - 1)];
                 }
@@ -731,7 +834,7 @@
                         showStar = value >= 100; // Contoh batas untuk mingguan
                     } else if (canvasId === 'bulananChart') {
                         showStar = value >= 400; 
-                    } else if (canvasId === 'JejaringChart' || canvasId === 'harianJejaringChart') {
+                    } else if (canvasId === 'petugasChart' || canvasId === 'harianPetugasChart') {
                         showStar = (value >= top3Threshold && value > 0); 
                     } else {
                         showStar = value >= 10; 
@@ -844,17 +947,17 @@
             currentBulananDate.setMonth(currentBulananDate.getMonth() + offset);
             updateBulananChart();
         }
-        function changeDayJejaring(offset) {
-            currentHarianJejaringDate.setDate(currentHarianJejaringDate.getDate() + offset);
-            updateHarianJejaringChart();
+        function changeDayPetugas(offset) {
+            currentHarianPetugasDate.setDate(currentHarianPetugasDate.getDate() + offset);
+            updateHarianPetugasChart();
         }
 
         function updateAllCharts() {
             updateHarianChart();
             updateMingguanChart(); // Render grafik mingguan
             updateBulananChart();
-            renderJejaringChart();
-            updateHarianJejaringChart();
+            renderPetugasChart();
+            updateHarianPetugasChart();
         }
 
         function updateHarianChart() {
@@ -864,21 +967,21 @@
             
             document.getElementById('display-date-harian').innerText = `${d} ${monthNames[m]} ${y}`;
 
-            const JejaringCount = {};
+            const desaCount = {};
             globalData.forEach(item => {
-                let namaJejaring = (item.Jejaring || "TANPA KETERANGAN").toUpperCase();
+                let namaDesa = (item.desa || "TANPA KETERANGAN").toUpperCase();
                 const itemDate = parseCustomDate(item.waktu);
                 if (!isNaN(itemDate.getTime()) && itemDate.getFullYear() === y && itemDate.getMonth() === m && itemDate.getDate() === d) {
-                    if(!JejaringCount[namaJejaring]) JejaringCount[namaJejaring] = 0;
-                    JejaringCount[namaJejaring]++;
+                    if(!desaCount[namaDesa]) desaCount[namaDesa] = 0;
+                    desaCount[namaDesa]++;
                 }
             });
 
-            const sortedJejaring = Object.keys(JejaringCount).sort((a,b) => JejaringCount[b] - JejaringCount[a]);
-            const dataVals = sortedJejaring.map(Jejaring => JejaringCount[Jejaring]);
+            const sortedDesa = Object.keys(desaCount).sort((a,b) => desaCount[b] - desaCount[a]);
+            const dataVals = sortedDesa.map(desa => desaCount[desa]);
             
-            let labels = sortedJejaring.length > 0 ? sortedJejaring : ['TIDAK ADA DATA'];
-            let data = sortedJejaring.length > 0 ? dataVals : [0];
+            let labels = sortedDesa.length > 0 ? sortedDesa : ['TIDAK ADA DATA'];
+            let data = sortedDesa.length > 0 ? dataVals : [0];
             let colors = labels.map((l, i) => chartColors[i % chartColors.length]);
 
             const totalHarian = dataVals.reduce((a, b) => a + b, 0);
@@ -917,22 +1020,22 @@
             
             document.getElementById('display-date-mingguan').innerText = dateText;
 
-            const JejaringCount = {};
+            const desaCount = {};
             globalData.forEach(item => {
-                let namaJejaring = (item.Jejaring || "TANPA KETERANGAN").toUpperCase();
+                let namaDesa = (item.desa || "TANPA KETERANGAN").toUpperCase();
                 const itemDate = parseCustomDate(item.waktu);
                 
                 if (!isNaN(itemDate.getTime()) && itemDate >= startOfWeek && itemDate <= endOfWeek) {
-                    if(!JejaringCount[namaJejaring]) JejaringCount[namaJejaring] = 0;
-                    JejaringCount[namaJejaring]++;
+                    if(!desaCount[namaDesa]) desaCount[namaDesa] = 0;
+                    desaCount[namaDesa]++;
                 }
             });
 
-            const sortedJejaring = Object.keys(JejaringCount).sort((a,b) => JejaringCount[b] - JejaringCount[a]);
-            const dataVals = sortedJejaring.map(Jejaring => JejaringCount[Jejaring]);
+            const sortedDesa = Object.keys(desaCount).sort((a,b) => desaCount[b] - desaCount[a]);
+            const dataVals = sortedDesa.map(desa => desaCount[desa]);
             
-            let labels = sortedJejaring.length > 0 ? sortedJejaring : ['TIDAK ADA DATA'];
-            let data = sortedJejaring.length > 0 ? dataVals : [0];
+            let labels = sortedDesa.length > 0 ? sortedDesa : ['TIDAK ADA DATA'];
+            let data = sortedDesa.length > 0 ? dataVals : [0];
             let colors = labels.map((l, i) => chartColors[i % chartColors.length]);
 
             const totalMingguan = dataVals.reduce((a, b) => a + b, 0);
@@ -947,21 +1050,21 @@
             
             document.getElementById('display-date-bulanan').innerText = `${monthNames[m]} ${y}`;
 
-            const JejaringCount = {};
+            const desaCount = {};
             globalData.forEach(item => {
-                let namaJejaring = (item.Jejaring || "TANPA KETERANGAN").toUpperCase();
+                let namaDesa = (item.desa || "TANPA KETERANGAN").toUpperCase();
                 const itemDate = parseCustomDate(item.waktu);
                 if (!isNaN(itemDate.getTime()) && itemDate.getFullYear() === y && itemDate.getMonth() === m) {
-                    if(!JejaringCount[namaJejaring]) JejaringCount[namaJejaring] = 0;
-                    JejaringCount[namaJejaring]++;
+                    if(!desaCount[namaDesa]) desaCount[namaDesa] = 0;
+                    desaCount[namaDesa]++;
                 }
             });
 
-            const sortedJejaring = Object.keys(JejaringCount).sort((a,b) => JejaringCount[b] - JejaringCount[a]);
-            const dataVals = sortedJejaring.map(Jejaring => JejaringCount[Jejaring]);
+            const sortedDesa = Object.keys(desaCount).sort((a,b) => desaCount[b] - desaCount[a]);
+            const dataVals = sortedDesa.map(desa => desaCount[desa]);
             
-            let labels = sortedJejaring.length > 0 ? sortedJejaring : ['TIDAK ADA DATA'];
-            let data = sortedJejaring.length > 0 ? dataVals : [0];
+            let labels = sortedDesa.length > 0 ? sortedDesa : ['TIDAK ADA DATA'];
+            let data = sortedDesa.length > 0 ? dataVals : [0];
             let colors = labels.map((l, i) => chartColors[i % chartColors.length]);
 
             const totalBulanan = dataVals.reduce((a, b) => a + b, 0);
@@ -970,55 +1073,55 @@
             bulananChartInstance = createOrUpdateChart(bulananChartInstance, 'bulananChart', labels, data, colors);
         }
 
-        function renderJejaringChart() {
-            const JejaringCount = {};
+        function renderPetugasChart() {
+            const petugasCount = {};
             globalData.forEach(item => {
-                let namaJejaring = (item.Jejaring || "TANPA NAMA").toUpperCase();
-                if(!JejaringCount[namaJejaring]) JejaringCount[namaJejaring] = 0;
-                JejaringCount[namaJejaring]++;
+                let namaPetugas = (item.petugas || "TANPA NAMA").toUpperCase();
+                if(!petugasCount[namaPetugas]) petugasCount[namaPetugas] = 0;
+                petugasCount[namaPetugas]++;
             });
 
-            const sortedJejaring = Object.keys(JejaringCount).sort((a,b) => JejaringCount[b] - JejaringCount[a]);
-            const dataVals = sortedJejaring.map(p => JejaringCount[p]);
+            const sortedPetugas = Object.keys(petugasCount).sort((a,b) => petugasCount[b] - petugasCount[a]);
+            const dataVals = sortedPetugas.map(p => petugasCount[p]);
             
-            let labels = sortedJejaring.length > 0 ? sortedJejaring : ['TIDAK ADA DATA'];
-            let data = sortedJejaring.length > 0 ? dataVals : [0];
+            let labels = sortedPetugas.length > 0 ? sortedPetugas : ['TIDAK ADA DATA'];
+            let data = sortedPetugas.length > 0 ? dataVals : [0];
             let colors = labels.map((l, i) => chartColors[i % chartColors.length]);
 
-            const totalJejaring = dataVals.reduce((a, b) => a + b, 0);
-            document.getElementById('total-val-Jejaring').innerText = totalJejaring;
+            const totalPetugas = dataVals.reduce((a, b) => a + b, 0);
+            document.getElementById('total-val-petugas').innerText = totalPetugas;
 
-            JejaringChartInstance = createOrUpdateChart(JejaringChartInstance, 'JejaringChart', labels, data, colors);
+            petugasChartInstance = createOrUpdateChart(petugasChartInstance, 'petugasChart', labels, data, colors);
         }
 
-        function updateHarianJejaringChart() {
-            const y = currentHarianJejaringDate.getFullYear();
-            const m = currentHarianJejaringDate.getMonth();
-            const d = currentHarianJejaringDate.getDate();
+        function updateHarianPetugasChart() {
+            const y = currentHarianPetugasDate.getFullYear();
+            const m = currentHarianPetugasDate.getMonth();
+            const d = currentHarianPetugasDate.getDate();
             
-            document.getElementById('display-date-harian-Jejaring').innerText = `${d} ${monthNames[m]} ${y}`;
+            document.getElementById('display-date-harian-petugas').innerText = `${d} ${monthNames[m]} ${y}`;
 
-            const JejaringCount = {};
+            const petugasCount = {};
             globalData.forEach(item => {
-                let namaJejaring = (item.Jejaring || "TANPA NAMA").toUpperCase();
+                let namaPetugas = (item.petugas || "TANPA NAMA").toUpperCase();
                 const itemDate = parseCustomDate(item.waktu);
                 if (!isNaN(itemDate.getTime()) && itemDate.getFullYear() === y && itemDate.getMonth() === m && itemDate.getDate() === d) {
-                    if(!JejaringCount[namaJejaring]) JejaringCount[namaJejaring] = 0;
-                    JejaringCount[namaJejaring]++;
+                    if(!petugasCount[namaPetugas]) petugasCount[namaPetugas] = 0;
+                    petugasCount[namaPetugas]++;
                 }
             });
 
-            const sortedJejaring = Object.keys(JejaringCount).sort((a,b) => JejaringCount[b] - JejaringCount[a]);
-            const dataVals = sortedJejaring.map(p => JejaringCount[p]);
+            const sortedPetugas = Object.keys(petugasCount).sort((a,b) => petugasCount[b] - petugasCount[a]);
+            const dataVals = sortedPetugas.map(p => petugasCount[p]);
             
-            let labels = sortedJejaring.length > 0 ? sortedJejaring : ['TIDAK ADA DATA'];
-            let data = sortedJejaring.length > 0 ? dataVals : [0];
+            let labels = sortedPetugas.length > 0 ? sortedPetugas : ['TIDAK ADA DATA'];
+            let data = sortedPetugas.length > 0 ? dataVals : [0];
             let colors = labels.map((l, i) => chartColors[i % chartColors.length]);
 
-            const totalHarianJejaring = dataVals.reduce((a, b) => a + b, 0);
-            document.getElementById('total-val-harian-Jejaring').innerText = totalHarianJejaring;
+            const totalHarianPetugas = dataVals.reduce((a, b) => a + b, 0);
+            document.getElementById('total-val-harian-petugas').innerText = totalHarianPetugas;
 
-            harianJejaringChartInstance = createOrUpdateChart(harianJejaringChartInstance, 'harianJejaringChart', labels, data, colors);
+            harianPetugasChartInstance = createOrUpdateChart(harianPetugasChartInstance, 'harianPetugasChart', labels, data, colors);
         }
 
         // ================= FUNGSI DOWNLOAD GRAFIK PNG =================
@@ -1034,7 +1137,7 @@
             let toastName = "Grafik";
 
             if(canvasId === 'harianChart') {
-                chartTitle = "GRAFIK CAPAIAN HARIAN JEJARING";
+                chartTitle = "GRAFIK CAPAIAN HARIAN PER JEJARING";
                 dateText = document.getElementById('display-date-harian').innerText;
                 totalEntry = document.getElementById('total-val-harian').innerText;
                 toastName = "Grafik Harian";
@@ -1042,7 +1145,7 @@
                 const d = currentHarianDate;
                 dateForFilename = `${d.getDate()}_${monthNames[d.getMonth()]}_${d.getFullYear()}`;
             } else if (canvasId === 'mingguanChart') {
-                chartTitle = "GRAFIK CAPAIAN MINGGUAN JEJARING";
+                chartTitle = "GRAFIK CAPAIAN MINGGUAN PER JEJARING";
                 dateText = document.getElementById('display-date-mingguan').innerText;
                 totalEntry = document.getElementById('total-val-mingguan').innerText;
                 toastName = "Grafik Mingguan";
@@ -1164,8 +1267,8 @@
                 
                 const cleanData = globalData.map(row => ({
                     Waktu: row.waktu,
-                    Jejaring: row.Jejaring,
-                    Jejaring: row.Jejaring,
+                    Jejaring: row.desa,
+                    Petugas: row.petugas,
                     Etiket: row.etiket
                 }));
 
@@ -1173,14 +1276,14 @@
                 
                 const groupedData = {};
                 cleanData.forEach(row => {
-                    let d = row.Jejaring || "TANPA Jejaring";
+                    let d = row.Jejaring || "TANPA JEJARING";
                     if(!groupedData[d]) groupedData[d] = [];
                     groupedData[d].push(row);
                 });
 
-                for(let Jejaring in groupedData) {
-                    let sheetName = Jejaring.substring(0, 31).replace(/[\\\/\?\*\[\]\:]/g, '');
-                    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(groupedData[Jejaring]), sheetName);
+                for(let jejaring in groupedData) {
+                    let sheetName = jejaring.substring(0, 31).replace(/[\\\/\?\*\[\]\:]/g, '');
+                    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(groupedData[jejaring]), sheetName);
                 }
 
                 XLSX.writeFile(wb, `Export_Capaian_Jejaring_${new Date().getTime()}.xlsx`);
@@ -1196,8 +1299,8 @@
             const form = document.getElementById('dataForm');
             
             const dataEntry = {
-                Jejaring: document.getElementById('Jejaring').value.trim().toUpperCase(),
-                Jejaring: document.getElementById('Jejaring').value.trim().toUpperCase(),
+                desa: document.getElementById('desa').value.trim().toUpperCase(),
+                petugas: document.getElementById('petugas').value.trim().toUpperCase(),
                 jenis: 'CKG UMUM',
                 nama: '', 
                 nik: '', 
